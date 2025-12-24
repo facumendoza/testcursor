@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Premium Beef Jerky Treats",
+    "price": 24.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Treats",
+    "size": "Medium",
+    "description": "All-natural beef jerky treats made with premium cuts. Perfect for training or rewarding your furry friend.",
+    "inStock": true
+  },
+  {
+    "id": 2,
+    "name": "Interactive Puzzle Toy",
+    "price": 32.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Toys",
+    "size": "Large",
+    "description": "Engage your dog's mind with this challenging puzzle toy. Hide treats inside for hours of fun.",
+    "inStock": true
+  },
+  {
+    "id": 3,
+    "name": "Leather Dog Collar",
+    "price": 45.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Gear",
+    "size": "Medium",
+    "description": "Handcrafted genuine leather collar with brass hardware. Durable and stylish for everyday wear.",
+    "inStock": true
+  },
+  {
+    "id": 4,
+    "name": "Salmon & Sweet Potato Bites",
+    "price": 19.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Treats",
+    "size": "Small",
+    "description": "Grain-free treats packed with omega-3 fatty acids. Great for skin and coat health.",
+    "inStock": true
+  },
+  {
+    "id": 5,
+    "name": "Rope Tug Toy",
+    "price": 15.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Toys",
+    "size": "Large",
+    "description": "Durable cotton rope toy perfect for tug-of-war. Helps maintain dental health through play.",
+    "inStock": true
+  },
+  {
+    "id": 6,
+    "name": "Waterproof Dog Bed",
+    "price": 89.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Gear",
+    "size": "Large",
+    "description": "Orthopedic memory foam bed with waterproof cover. Provides ultimate comfort and support.",
+    "inStock": true
+  },
+  {
+    "id": 7,
+    "name": "Chicken Training Treats",
+    "price": 12.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Treats",
+    "size": "Small",
+    "description": "Small, soft treats perfect for training sessions. High-value rewards your dog will love.",
+    "inStock": true
+  },
+  {
+    "id": 8,
+    "name": "Squeaky Plush Bone",
+    "price": 18.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Toys",
+    "size": "Medium",
+    "description": "Adorable plush bone with built-in squeaker. Soft and safe for indoor play.",
+    "inStock": true
+  },
+  {
+    "id": 9,
+    "name": "Retractable Leash",
+    "price": 34.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Gear",
+    "size": "Medium",
+    "description": "Premium retractable leash with 16-foot extension. Smooth brake system for safe walks.",
+    "inStock": true
+  },
+  {
+    "id": 10,
+    "name": "Dental Chew Sticks",
+    "price": 16.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Treats",
+    "size": "Large",
+    "description": "Natural dental chews that clean teeth and freshen breath. Made with all-natural ingredients.",
+    "inStock": true
+  },
+  {
+    "id": 11,
+    "name": "Frisbee Disc",
+    "price": 14.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Toys",
+    "size": "Large",
+    "description": "Durable flying disc designed for dogs. Soft edges protect your dog's mouth during catch.",
+    "inStock": true
+  },
+  {
+    "id": 12,
+    "name": "Travel Water Bowl",
+    "price": 22.99,
+    "image": "https://via.placeholder.com/400x400/E8DCC0/5F4938?text=Dog+Product",
+    "category": "Gear",
+    "size": "Medium",
+    "description": "Collapsible silicone bowl perfect for adventures. Compact and easy to clean.",
+    "inStock": true
+  }
+]
