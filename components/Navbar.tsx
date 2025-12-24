@@ -3,9 +3,12 @@
 import Link from 'next/link';
 import { ShoppingCart, Menu } from 'lucide-react';
 import { useState } from 'react';
+import { useCart } from '@/contexts/CartContext';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { getTotalItems } = useCart();
+  const cartCount = getTotalItems();
 
   return (
     <nav className="bg-cream-100 border-b border-brown-200 sticky top-0 z-50">
@@ -34,10 +37,15 @@ export default function Navbar() {
             </Link>
             <Link
               href="/cart"
-              className="flex items-center space-x-1 text-brown-700 hover:text-orange-dog transition-colors font-medium"
+              className="flex items-center space-x-1 text-brown-700 hover:text-orange-dog transition-colors font-medium relative"
             >
               <ShoppingCart size={20} />
               <span>Cart</span>
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-orange-dog text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
             </Link>
           </div>
 
@@ -70,11 +78,16 @@ export default function Navbar() {
             </Link>
             <Link
               href="/cart"
-              className="flex items-center space-x-1 text-brown-700 hover:text-orange-dog transition-colors font-medium"
+              className="flex items-center space-x-1 text-brown-700 hover:text-orange-dog transition-colors font-medium relative"
               onClick={() => setIsMenuOpen(false)}
             >
               <ShoppingCart size={20} />
               <span>Cart</span>
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-orange-dog text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
             </Link>
           </div>
         )}

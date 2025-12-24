@@ -1,14 +1,23 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { ShoppingCart } from 'lucide-react';
 import { Product } from '@/types/product';
+import { useCart } from '@/contexts/CartContext';
 
 interface ProductCardProps {
   product: Product;
-  onAddToCart?: (product: Product) => void;
+  showAddToCart?: boolean;
 }
 
-export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+export default function ProductCard({ product, showAddToCart = true }: ProductCardProps) {
+  const { addToCart } = useCart();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    addToCart(product);
+  };
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
       <Link href={`/products/${product.id}`}>
@@ -32,9 +41,9 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
           <span className="text-xl font-bold text-brown-900">
             ${product.price.toFixed(2)}
           </span>
-          {onAddToCart && (
+          {showAddToCart && (
             <button
-              onClick={() => onAddToCart(product)}
+              onClick={handleAddToCart}
               className="bg-orange-dog text-white px-4 py-2 rounded-lg hover:bg-orange-dog-hover transition-colors flex items-center space-x-2"
             >
               <ShoppingCart size={18} />
