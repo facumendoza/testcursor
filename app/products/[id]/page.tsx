@@ -1,224 +1,158 @@
-'use client';
+'use client'
 
-import { use, useState } from 'react';
-import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
-import { ShoppingCart, ArrowLeft, Plus, Minus, Check } from 'lucide-react';
-import { useCart } from '@/contexts/CartContext';
-import ProductCard from '@/components/ProductCard';
-import productsData from '@/products.json';
-import { Product } from '@/types/product';
+import { useState } from 'react'
+import { ShoppingCart, Heart, Truck, Shield, ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
+import ProductCard from '@/components/ProductCard'
+import allProducts from '@/data/products.json'
+import { useParams, useRouter } from 'next/navigation'
+import { useCart } from '@/context/CartContext'
 
-interface PageProps {
-  params: Promise<{ id: string }>;
-}
+export default function ProductDetailPage() {
+  const params = useParams()
+  const router = useRouter()
+  const { addToCart } = useCart()
+  const product = allProducts.find(p => p.id === params.id)
 
-export default function ProductDetailPage({ params }: PageProps) {
-  const { id } = use(params);
-  const productId = parseInt(id);
-  const { addToCart, cart } = useCart();
-  const [quantity, setQuantity] = useState(1);
-  const [selectedImage, setSelectedImage] = useState(0);
-  const [addedToCart, setAddedToCart] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(0)
+  const [quantity, setQuantity] = useState(1)
 
-  const product = productsData.find((p) => p.id === productId);
-  
   if (!product) {
-    notFound();
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold text-brown-900 mb-4">Product Not Found</h1>
+          <Link href="/products" className="btn-primary">
+            Back to Products
+          </Link>
+        </div>
+      </div>
+    )
   }
 
-  // Get related products (same category, excluding current product)
-  const relatedProducts = productsData
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 3);
-
-  // Generate multiple images for gallery (using same image for demo)
-  const productImages = [
-    product.image,
-    product.image,
-    product.image,
-    product.image,
-  ];
-
-  const cartItem = cart.find((item) => item.id === product.id);
-  const isInCart = !!cartItem;
-
-  const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i++) {
-      addToCart(product);
-    }
-    setAddedToCart(true);
-    setTimeout(() => setAddedToCart(false), 2000);
-  };
-
-  const handleQuantityChange = (delta: number) => {
-    setQuantity(Math.max(1, Math.min(10, quantity + delta)));
-  };
+  const relatedProducts = allProducts
+    .filter(p => p.category === product.category && p.id !== product.id)
+    .slice(0, 4)
 
   return (
-    <div className="min-h-screen bg-cream-50 py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <div className="bg-cream-50 min-h-screen py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back Button */}
-        <Link
-          href="/products"
-          className="inline-flex items-center space-x-2 text-brown-700 hover:text-orange-dog transition-colors mb-6"
-        >
-          <ArrowLeft size={20} />
-          <span>Back to Products</span>
+        <Link href="/products" className="inline-flex items-center text-brown-700 hover:text-orange-500 mb-6 transition-colors">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Products
         </Link>
 
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-6 lg:p-12">
+        {/* Product Details */}
+        <div className="bg-white rounded-lg shadow-md overflow-hidden mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8">
             {/* Image Gallery */}
             <div>
-              <div className="relative w-full h-96 lg:h-[500px] mb-4 rounded-lg overflow-hidden bg-cream-200">
-                <Image
-                  src={productImages[selectedImage]}
-                  alt={product.name}
-                  fill
-                  className="object-cover"
-                  priority
-                />
+              <div className="relative h-96 bg-gradient-to-br from-cream-100 to-brown-200 rounded-lg mb-4 overflow-hidden">
+                <div className="absolute inset-0 flex items-center justify-center text-brown-600">
+                  <div className="text-center">
+                    <div className="text-4xl mb-2">📦</div>
+                    <p className="font-semibold">{product.name}</p>
+                  </div>
+                </div>
               </div>
+              
               {/* Thumbnail Gallery */}
-              <div className="grid grid-cols-4 gap-2">
-                {productImages.map((image, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`relative h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                      selectedImage === index
-                        ? 'border-orange-dog'
-                        : 'border-transparent hover:border-brown-300'
-                    }`}
-                  >
-                    <Image
-                      src={image}
-                      alt={`${product.name} view ${index + 1}`}
-                      fill
-                      className="object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
+              {product.images && product.images.length > 1 && (
+                <div className="grid grid-cols-4 gap-2">
+                  {product.images.map((image, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setSelectedImage(index)}
+                      className={`h-20 bg-gradient-to-br from-cream-100 to-brown-200 rounded-lg ${
+                        selectedImage === index ? 'ring-2 ring-orange-500' : ''
+                      }`}
+                    >
+                      <div className="h-full flex items-center justify-center text-xs text-brown-600">
+                        View {index + 1}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Product Info */}
-            <div>
-              <div className="mb-4">
-                <span className="inline-block px-3 py-1 bg-cream-200 text-brown-700 rounded-full text-sm font-medium mb-2">
-                  {product.category}
-                </span>
-                <span className="ml-2 inline-block px-3 py-1 bg-brown-100 text-brown-700 rounded-full text-sm font-medium">
-                  {product.size}
-                </span>
+            <div className="space-y-6">
+              <div>
+                <div className="text-sm text-brown-600 capitalize mb-2">{product.category}</div>
+                <h1 className="text-4xl font-bold text-brown-900 mb-4">{product.name}</h1>
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="text-3xl font-bold text-orange-500">${product.price.toFixed(2)}</span>
+                  <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                    In Stock
+                  </span>
+                </div>
               </div>
 
-              <h1 className="text-4xl font-bold text-brown-900 mb-4">
-                {product.name}
-              </h1>
+              <p className="text-brown-700 leading-relaxed">{product.description}</p>
 
-              <div className="mb-6">
-                <span className="text-4xl font-bold text-orange-dog">
-                  ${product.price.toFixed(2)}
-                </span>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-brown-700">
+                  <Truck className="w-5 h-5 text-orange-500" />
+                  <span>Free shipping on orders over $50</span>
+                </div>
+                <div className="flex items-center gap-2 text-brown-700">
+                  <Shield className="w-5 h-5 text-orange-500" />
+                  <span>30-day satisfaction guarantee</span>
+                </div>
               </div>
 
-              <div className="mb-6">
-                <p className="text-brown-700 leading-relaxed">
-                  {product.description}
-                </p>
-              </div>
-
-              {/* Stock Status */}
-              <div className="mb-6">
-                {product.inStock ? (
-                  <div className="flex items-center space-x-2 text-green-600">
-                    <Check size={20} />
-                    <span className="font-medium">In Stock</span>
-                  </div>
-                ) : (
-                  <div className="text-red-600 font-medium">Out of Stock</div>
-                )}
+              {/* Size Info */}
+              <div>
+                <span className="text-sm font-semibold text-brown-900">Size: </span>
+                <span className="text-brown-700 capitalize">{product.size}</span>
               </div>
 
               {/* Quantity Selector */}
-              <div className="mb-6">
-                <label className="block text-sm font-medium text-brown-800 mb-2">
-                  Quantity
-                </label>
-                <div className="flex items-center space-x-4">
+              <div className="flex items-center gap-4">
+                <span className="font-semibold text-brown-900">Quantity:</span>
+                <div className="flex items-center border-2 border-brown-300 rounded-lg">
                   <button
-                    onClick={() => handleQuantityChange(-1)}
-                    disabled={quantity <= 1}
-                    className="w-10 h-10 rounded-lg border-2 border-brown-300 flex items-center justify-center hover:bg-brown-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                    className="px-4 py-2 hover:bg-brown-100 transition-colors"
                   >
-                    <Minus size={18} />
+                    -
                   </button>
-                  <span className="text-xl font-semibold w-12 text-center">
-                    {quantity}
-                  </span>
+                  <span className="px-6 py-2 border-x-2 border-brown-300">{quantity}</span>
                   <button
-                    onClick={() => handleQuantityChange(1)}
-                    disabled={quantity >= 10}
-                    className="w-10 h-10 rounded-lg border-2 border-brown-300 flex items-center justify-center hover:bg-brown-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    onClick={() => setQuantity(quantity + 1)}
+                    className="px-4 py-2 hover:bg-brown-100 transition-colors"
                   >
-                    <Plus size={18} />
+                    +
                   </button>
                 </div>
               </div>
 
-              {/* Add to Cart Button */}
-              <div className="space-y-4">
-                <button
-                  onClick={handleAddToCart}
-                  disabled={!product.inStock}
-                  className={`w-full py-4 rounded-lg font-semibold text-white transition-colors flex items-center justify-center space-x-2 ${
-                    product.inStock
-                      ? addedToCart
-                        ? 'bg-green-600'
-                        : 'bg-orange-dog hover:bg-orange-dog-hover'
-                      : 'bg-gray-400 cursor-not-allowed'
-                  }`}
+              {/* Action Buttons */}
+              <div className="flex gap-4 pt-4">
+                <button 
+                  className="btn-primary flex-1 flex items-center justify-center"
+                  onClick={() => {
+                    addToCart(
+                      { 
+                        id: product.id, 
+                        name: product.name, 
+                        price: product.price, 
+                        image: product.image,
+                        category: product.category 
+                      },
+                      quantity
+                    )
+                    router.push('/cart')
+                  }}
                 >
-                  {addedToCart ? (
-                    <>
-                      <Check size={20} />
-                      <span>Added to Cart!</span>
-                    </>
-                  ) : isInCart ? (
-                    <>
-                      <ShoppingCart size={20} />
-                      <span>Add More to Cart ({cartItem.quantity} in cart)</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingCart size={20} />
-                      <span>Add to Cart</span>
-                    </>
-                  )}
+                  <ShoppingCart className="w-5 h-5 mr-2" />
+                  Add to Cart
                 </button>
-              </div>
-
-              {/* Product Details */}
-              <div className="mt-8 pt-8 border-t border-brown-200">
-                <h3 className="font-semibold text-brown-900 mb-4">Product Details</h3>
-                <ul className="space-y-2 text-brown-600">
-                  <li>
-                    <span className="font-medium">Category:</span> {product.category}
-                  </li>
-                  <li>
-                    <span className="font-medium">Size:</span> {product.size}
-                  </li>
-                  <li>
-                    <span className="font-medium">Price:</span> ${product.price.toFixed(2)}
-                  </li>
-                  <li>
-                    <span className="font-medium">Availability:</span>{' '}
-                    {product.inStock ? 'In Stock' : 'Out of Stock'}
-                  </li>
-                </ul>
+                <button className="btn-outline px-6">
+                  <Heart className="w-5 h-5" />
+                </button>
               </div>
             </div>
           </div>
@@ -226,18 +160,24 @@ export default function ProductDetailPage({ params }: PageProps) {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-16">
-            <h2 className="text-3xl font-bold text-brown-900 mb-8">
-              Related Products
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section>
+            <h2 className="text-3xl font-bold text-brown-900 mb-6">Related Products</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedProducts.map((relatedProduct) => (
-                <ProductCard key={relatedProduct.id} product={relatedProduct} />
+                <ProductCard
+                  key={relatedProduct.id}
+                  id={relatedProduct.id}
+                  name={relatedProduct.name}
+                  price={relatedProduct.price}
+                  image={relatedProduct.image}
+                  category={relatedProduct.category}
+                />
               ))}
             </div>
-          </div>
+          </section>
         )}
       </div>
     </div>
-  );
+  )
 }
+

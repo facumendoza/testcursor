@@ -1,0 +1,147 @@
+[
+  {
+    "id": "1",
+    "name": "Organic Peanut Butter Treats",
+    "category": "treats",
+    "price": 24.99,
+    "image": "/images/treats-1.jpg",
+    "description": "All-natural peanut butter dog treats made with organic ingredients. Perfect for training or just showing your pup some love.",
+    "size": "medium",
+    "featured": true,
+    "trending": true,
+    "images": ["/images/treats-1.jpg", "/images/treats-1-alt.jpg"]
+  },
+  {
+    "id": "2",
+    "name": "Premium Squeaky Ball Set",
+    "category": "toys",
+    "price": 18.99,
+    "image": "/images/toys-1.jpg",
+    "description": "Durable rubber balls with squeakers that last. Set of 3 in different sizes for endless fetch fun.",
+    "size": "small",
+    "featured": true,
+    "trending": true,
+    "images": ["/images/toys-1.jpg", "/images/toys-1-alt.jpg"]
+  },
+  {
+    "id": "3",
+    "name": "Adventure Harness Pro",
+    "category": "gear",
+    "price": 49.99,
+    "image": "/images/gear-1.jpg",
+    "description": "Heavy-duty harness perfect for adventures. Padded for comfort with reflective strips for safety.",
+    "size": "large",
+    "featured": true,
+    "trending": false,
+    "images": ["/images/gear-1.jpg", "/images/gear-1-alt.jpg"]
+  },
+  {
+    "id": "4",
+    "name": "Sweet Potato Chews",
+    "category": "treats",
+    "price": 16.99,
+    "image": "/images/treats-2.jpg",
+    "description": "Dehydrated sweet potato slices. A healthy, low-calorie snack your dog will love.",
+    "size": "small",
+    "featured": false,
+    "trending": true,
+    "images": ["/images/treats-2.jpg"]
+  },
+  {
+    "id": "5",
+    "name": "Plush Rope Tug Toy",
+    "category": "toys",
+    "price": 14.99,
+    "image": "/images/toys-2.jpg",
+    "description": "Soft yet durable rope toy perfect for tug-of-war. Machine washable for easy cleaning.",
+    "size": "medium",
+    "featured": false,
+    "trending": true,
+    "images": ["/images/toys-2.jpg"]
+  },
+  {
+    "id": "6",
+    "name": "Cozy Travel Bed",
+    "category": "gear",
+    "price": 64.99,
+    "image": "/images/gear-2.jpg",
+    "description": "Portable and plush travel bed. Folds easily for car trips and adventures.",
+    "size": "large",
+    "featured": false,
+    "trending": false,
+    "images": ["/images/gear-2.jpg"]
+  },
+  {
+    "id": "7",
+    "name": "Salmon Jerky Strips",
+    "category": "treats",
+    "price": 21.99,
+    "image": "/images/treats-3.jpg",
+    "description": "Wild-caught salmon jerky. High in protein and omega-3s for a healthy coat.",
+    "size": "medium",
+    "featured": false,
+    "trending": true,
+    "images": ["/images/treats-3.jpg"]
+  },
+  {
+    "id": "8",
+    "name": "Interactive Puzzle Toy",
+    "category": "toys",
+    "price": 32.99,
+    "image": "/images/toys-3.jpg",
+    "description": "Keep your pup mentally stimulated with this treat-dispensing puzzle. Adjustable difficulty levels.",
+    "size": "medium",
+    "featured": false,
+    "trending": true,
+    "images": ["/images/toys-3.jpg"]
+  },
+  {
+    "id": "9",
+    "name": "Waterproof Raincoat",
+    "category": "gear",
+    "price": 39.99,
+    "image": "/images/gear-3.jpg",
+    "description": "Keep your dog dry on rainy walks. Breathable, waterproof material with reflective trim.",
+    "size": "medium",
+    "featured": false,
+    "trending": false,
+    "images": ["/images/gear-3.jpg"]
+  },
+  {
+    "id": "10",
+    "name": "Dental Health Bones",
+    "category": "treats",
+    "price": 19.99,
+    "image": "/images/treats-4.jpg",
+    "description": "Long-lasting chews that promote dental health. Made with natural ingredients.",
+    "size": "large",
+    "featured": false,
+    "trending": false,
+    "images": ["/images/treats-4.jpg"]
+  },
+  {
+    "id": "11",
+    "name": "Indestructible Chew Ring",
+    "category": "toys",
+    "price": 22.99,
+    "image": "/images/toys-4.jpg",
+    "description": "Ultra-durable chew ring for power chewers. Non-toxic and dishwasher safe.",
+    "size": "large",
+    "featured": false,
+    "trending": true,
+    "images": ["/images/toys-4.jpg"]
+  },
+  {
+    "id": "12",
+    "name": "Premium Leather Leash",
+    "category": "gear",
+    "price": 44.99,
+    "image": "/images/gear-4.jpg",
+    "description": "Handcrafted genuine leather leash. Comfortable grip with solid brass hardware.",
+    "size": "medium",
+    "featured": false,
+    "trending": false,
+    "images": ["/images/gear-4.jpg"]
+  }
+]
+

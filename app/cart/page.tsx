@@ -1,184 +1,161 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import Image from 'next/image';
-import { ShoppingCart, Plus, Minus, Trash2, ArrowRight, ArrowLeft } from 'lucide-react';
-import { useCart } from '@/contexts/CartContext';
+import { useCart } from '@/context/CartContext'
+import { Trash2, Plus, Minus, ArrowLeft, ShoppingBag } from 'lucide-react'
+import Link from 'next/link'
+import Image from 'next/image'
 
 export default function CartPage() {
-  const { cart, updateQuantity, removeFromCart, getTotalPrice, clearCart } = useCart();
-  const total = getTotalPrice();
+  const { cart, removeFromCart, updateQuantity, getCartTotal, clearCart } = useCart()
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen bg-cream-50 py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="bg-white rounded-lg shadow-md p-12">
-            <ShoppingCart size={64} className="mx-auto text-brown-300 mb-6" />
-            <h2 className="text-3xl font-bold text-brown-900 mb-4">
-              Your cart is empty
-            </h2>
+      <div className="min-h-screen bg-cream-50 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <ShoppingBag className="w-24 h-24 text-brown-300 mx-auto mb-6" />
+            <h1 className="text-4xl font-bold text-brown-900 mb-4">Your Cart is Empty</h1>
             <p className="text-brown-600 mb-8">
-              Looks like you haven't added anything to your cart yet.
+              Looks like you haven't added any products yet!
             </p>
-            <Link
-              href="/products"
-              className="inline-flex items-center space-x-2 bg-orange-dog text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-dog-hover transition-colors"
-            >
-              <span>Start Shopping</span>
-              <ArrowRight size={20} />
+            <Link href="/products" className="btn-primary inline-block">
+              Start Shopping
             </Link>
           </div>
         </div>
       </div>
-    );
+    )
   }
 
   return (
-    <div className="min-h-screen bg-cream-50 py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-cream-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Link href="/products" className="inline-flex items-center text-brown-700 hover:text-orange-500 mb-6 transition-colors">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Continue Shopping
+        </Link>
+
         <h1 className="text-4xl font-bold text-brown-900 mb-8">Shopping Cart</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
             {cart.map((item) => (
-              <div
-                key={item.id}
-                className="bg-white rounded-lg shadow-md p-6 flex flex-col sm:flex-row gap-4"
-              >
-                {/* Product Image */}
-                <Link href={`/products/${item.id}`} className="flex-shrink-0">
-                  <div className="relative w-full sm:w-32 h-32 rounded-lg overflow-hidden bg-cream-200">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      className="object-cover"
-                    />
+              <div key={item.id} className="bg-white rounded-lg shadow-md p-6">
+                <div className="flex gap-6">
+                  {/* Product Image */}
+                  <div className="w-24 h-24 bg-gradient-to-br from-cream-100 to-brown-200 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <span className="text-2xl">📦</span>
                   </div>
-                </Link>
 
-                {/* Product Info */}
-                <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  {/* Product Details */}
                   <div className="flex-1">
-                    <Link
-                      href={`/products/${item.id}`}
-                      className="text-xl font-semibold text-brown-900 hover:text-orange-dog transition-colors mb-2 block"
-                    >
-                      {item.name}
-                    </Link>
-                    <p className="text-brown-600 text-sm mb-2">{item.category}</p>
-                    <p className="text-lg font-bold text-orange-dog">
-                      ${item.price.toFixed(2)}
-                    </p>
-                  </div>
-
-                  {/* Quantity Controls */}
-                  <div className="flex items-center space-x-4">
-                    <div className="flex items-center space-x-2 border-2 border-brown-200 rounded-lg">
+                    <div className="flex justify-between mb-2">
+                      <div>
+                        <Link href={`/products/${item.id}`} className="text-lg font-semibold text-brown-900 hover:text-orange-500 transition-colors">
+                          {item.name}
+                        </Link>
+                        <p className="text-sm text-brown-600 capitalize">{item.category}</p>
+                      </div>
                       <button
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                        className="p-2 hover:bg-brown-100 transition-colors"
-                        aria-label="Decrease quantity"
+                        onClick={() => removeFromCart(item.id)}
+                        className="text-brown-600 hover:text-red-600 transition-colors"
+                        title="Remove item"
                       >
-                        <Minus size={18} />
-                      </button>
-                      <span className="px-4 py-2 font-semibold text-brown-900 min-w-[3rem] text-center">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        className="p-2 hover:bg-brown-100 transition-colors"
-                        aria-label="Increase quantity"
-                      >
-                        <Plus size={18} />
+                        <Trash2 className="w-5 h-5" />
                       </button>
                     </div>
 
-                    {/* Remove Button */}
-                    <button
-                      onClick={() => removeFromCart(item.id)}
-                      className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                      aria-label="Remove item"
-                    >
-                      <Trash2 size={20} />
-                    </button>
+                    <div className="flex items-center justify-between mt-4">
+                      <div className="flex items-center border-2 border-brown-300 rounded-lg">
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          className="px-3 py-1 hover:bg-brown-100 transition-colors"
+                        >
+                          <Minus className="w-4 h-4" />
+                        </button>
+                        <span className="px-6 py-1 border-x-2 border-brown-300 font-semibold">
+                          {item.quantity}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          className="px-3 py-1 hover:bg-brown-100 transition-colors"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm text-brown-600">
+                          ${item.price.toFixed(2)} each
+                        </div>
+                        <div className="text-xl font-bold text-brown-900">
+                          ${(item.price * item.quantity).toFixed(2)}
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-
-                {/* Item Total */}
-                <div className="sm:text-right">
-                  <p className="text-sm text-brown-600 mb-1">Item Total</p>
-                  <p className="text-xl font-bold text-brown-900">
-                    ${(item.price * item.quantity).toFixed(2)}
-                  </p>
                 </div>
               </div>
             ))}
 
-            {/* Clear Cart Button */}
-            <div className="flex justify-end">
-              <button
-                onClick={clearCart}
-                className="text-red-600 hover:text-red-700 font-medium transition-colors"
-              >
-                Clear Cart
-              </button>
-            </div>
+            <button
+              onClick={clearCart}
+              className="text-red-600 hover:text-red-700 font-semibold transition-colors"
+            >
+              Clear Cart
+            </button>
           </div>
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-6 sticky top-24">
-              <h2 className="text-2xl font-bold text-brown-900 mb-6">
-                Order Summary
-              </h2>
-
-              <div className="space-y-4 mb-6">
+            <div className="bg-white rounded-lg shadow-md p-6 sticky top-20">
+              <h2 className="text-2xl font-bold text-brown-900 mb-6">Order Summary</h2>
+              
+              <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-brown-700">
-                  <span>Subtotal ({cart.length} {cart.length === 1 ? 'item' : 'items'})</span>
-                  <span className="font-semibold">${total.toFixed(2)}</span>
+                  <span>Subtotal</span>
+                  <span>${getCartTotal().toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-brown-700">
                   <span>Shipping</span>
-                  <span className="font-semibold">Free</span>
-                </div>
-                <div className="flex justify-between text-brown-700">
-                  <span>Tax</span>
-                  <span className="font-semibold">
-                    ${(total * 0.08).toFixed(2)}
+                  <span className="text-green-600 font-semibold">
+                    {getCartTotal() >= 50 ? 'FREE' : '$5.99'}
                   </span>
                 </div>
-                <div className="border-t border-brown-200 pt-4">
+                <div className="border-t border-brown-200 pt-3">
                   <div className="flex justify-between text-xl font-bold text-brown-900">
                     <span>Total</span>
-                    <span>${(total * 1.08).toFixed(2)}</span>
+                    <span className="text-orange-500">
+                      ${(getCartTotal() + (getCartTotal() >= 50 ? 0 : 5.99)).toFixed(2)}
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <Link
-                  href="/products"
-                  className="block w-full text-center bg-white text-brown-800 px-6 py-3 rounded-lg font-semibold border-2 border-brown-300 hover:border-brown-400 transition-colors flex items-center justify-center space-x-2"
-                >
-                  <ArrowLeft size={20} />
-                  <span>Continue Shopping</span>
-                </Link>
-                <button className="w-full bg-orange-dog text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-dog-hover transition-colors flex items-center justify-center space-x-2">
-                  <span>Proceed to Checkout</span>
-                  <ArrowRight size={20} />
-                </button>
-              </div>
+              {getCartTotal() < 50 && (
+                <div className="bg-orange-50 border border-orange-200 rounded-lg p-3 mb-6 text-sm text-orange-800">
+                  Add ${(50 - getCartTotal()).toFixed(2)} more for free shipping!
+                </div>
+              )}
 
-              <p className="text-sm text-brown-500 text-center mt-4">
-                Free shipping on orders over $50
-              </p>
+              <button className="btn-primary w-full mb-3">
+                Proceed to Checkout
+              </button>
+              
+              <Link href="/products" className="btn-outline w-full block text-center">
+                Continue Shopping
+              </Link>
+
+              <div className="mt-6 pt-6 border-t border-brown-200">
+                <p className="text-sm text-brown-600 text-center">
+                  🔒 Secure checkout with SSL encryption
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  );
+  )
 }
+
